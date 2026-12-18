@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Interviewer</title>
+  <meta name="theme-color" content="#101827">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <header class="app-header">
+    <button class="brand" type="button" data-view="landing" aria-label="Go to AI Interviewer home">
+      <span class="brand-mark" aria-hidden="true">AI</span>
+      <span>AI Interviewer</span>
+    </button>
+    <nav class="header-nav" aria-label="Primary navigation">
+      <button type="button" data-scroll="how-it-works">How it works</button>
+      <button type="button" data-scroll="features">Features</button>
+      <button type="button" data-view="history">History</button>
+    </nav>
+    <div class="header-actions" id="headerActions">
+      <button class="header-demo" type="button" data-demo>Try demo</button>
+      <button class="header-login" type="button" data-view="login">Log in</button>
+      <button class="header-action" type="button" data-view="signup">Sign up</button>
+    </div>
+  </header>
+
+  <main id="app">
+    <section class="view landing-view active" id="landing">
+      <div class="landing-shell">
+        <div class="hero-copy">
+          <p class="eyebrow">PERSONAL INTERVIEW PREPARATION</p>
+          <h1>Your next interview deserves <span>better preparation.</span></h1>
+          <p class="hero-description">Meet your personal AI interviewer. Practise with questions tailored to your resume, receive meaningful feedback, and prepare for your next opportunity with clarity.</p>
+          <div class="hero-actions">
+            <button class="button button-primary" type="button" data-next="candidate">Start your interview <span aria-hidden="true">→</span></button>
+            <button class="button button-secondary" type="button" data-scroll="how-it-works">See how it works</button>
+            <button class="button demo-button" type="button" data-demo><span aria-hidden="true">◆</span> Open demo</button>
+          </div>
+        </div>
+
+        <div class="hero-preview" aria-label="Sample AI interview preview">
+          <div class="preview-topbar">
+            <span class="status-dot"></span>
+            <span>Interview in progress</span>
+            <span class="preview-progress">Question 3 of 8</span>
+          </div>
+          <div class="preview-room">
+            <div class="preview-avatar"><span>AI</span></div>
+            <div class="preview-question">
+              <span class="preview-label">Current question</span>
+              <p>Tell me about a project where you had to make an important technical decision.</p>
+            </div>
+          </div>
+          <div class="preview-transcript">
+            <div class="preview-message interviewer">What trade-offs did you consider when choosing that approach?</div>
+            <div class="preview-answer">I compared…</div>
+          </div>
+          <p class="sample-label">Illustrative preview</p>
+        </div>
+      </div>
+
+      <div class="landing-section" id="features">
+        <p class="section-kicker">Designed around your experience</p>
+        <h2>Preparation that reflects the role and your work.</h2>
+        <div class="benefit-grid">
+          <article>
+            <span class="feature-number">01</span>
+            <h3>Resume-based questions</h3>
+            <p>Questions draw from your experience, projects, skills, and target role.</p>
+          </article>
+          <article>
+            <span class="feature-number">02</span>
+            <h3>Realistic AI interviews</h3>
+            <p>Practise one question at a time with relevant follow-ups and a focused conversation.</p>
+          </article>
+          <article>
+            <span class="feature-number">03</span>
+            <h3>Actionable feedback</h3>
+            <p>Understand your strengths, improvement areas, and topics to practise next.</p>
+          </article>
+        </div>
+      </div>
+
+      <div class="landing-section how-section" id="how-it-works">
+        <div>
+          <p class="section-kicker">Three simple steps</p>
+          <h2>From resume to clear next steps.</h2>
+        </div>
+        <ol class="steps-list">
+          <li><span>1</span><div><strong>Upload your resume</strong><p>We extract the experience and skills relevant to the interview.</p></div></li>
+          <li><span>2</span><div><strong>Meet your interviewer</strong><p>Choose text or video and practise a role-specific conversation.</p></div></li>
+          <li><span>3</span><div><strong>Review your performance</strong><p>Get a structured report grounded in the answers you provided.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="landing-section report-preview">
+        <div>
+          <p class="section-kicker">Performance, made clear</p>
+          <h2>Understand exactly what to improve.</h2>
+          <p>Review your overall performance, category breakdown, evidence-backed strengths, and recommended study topics.</p>
+        </div>
+        <div class="report-preview-card" aria-label="Illustrative report preview">
+          <div class="report-preview-score">
+            <span>82</span>
+            <small>/100</small>
+          </div>
+          <div class="report-preview-bars">
+            <div><span>Communication</span><i style="--score:84%"></i></div>
+            <div><span>Problem-solving</span><i style="--score:78%"></i></div>
+            <div><span>Practical experience</span><i style="--score:86%"></i></div>
+          </div>
+          <p class="sample-label">Illustrative report</p>
+        </div>
+      </div>
+
+      <div class="final-cta">
+        <h2>Make every answer count.</h2>
+        <button class="button button-light" type="button" data-next="candidate">Start your interview <span aria-hidden="true">→</span></button>
+      </div>
+
+      <aside class="support-chat" id="supportChat" aria-label="AI Interviewer help assistant">
+        <button class="chat-launcher" id="chatLauncher" type="button" aria-expanded="false" aria-controls="chatWindow" aria-label="Open help chat">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="12" rx="5"></rect>
+            <circle cx="9" cy="12" r="1.2"></circle>
+            <circle cx="15" cy="12" r="1.2"></circle>
+            <path d="M12 3v3M9.5 2.5h5"></path>
+            <path d="M5 18v3M19 18v3"></path>
+          </svg>
+        </button>
+
+        <section class="chat-window" id="chatWindow" hidden>
+          <header class="chat-window-header">
+            <div class="chat-avatar" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="6" width="18" height="12" rx="5"></rect>
+                <circle cx="9" cy="12" r="1.2"></circle>
+                <circle cx="15" cy="12" r="1.2"></circle>
+                <path d="M12 3v3M9.5 2.5h5"></path>
+                <path d="M5 18v3M19 18v3"></path>
+              </svg>
+            </div>
+            <div>
+              <strong>Luffy</strong>
+              <span><i></i> Typically replies instantly</span>
+            </div>
+            <button class="chat-close" id="chatClose" type="button" aria-label="Close help chat">×</button>
+          </header>
+
+          <div class="chat-messages" id="chatMessages" aria-live="polite">
+            <div class="chat-bubble bot">Hi! 👋 I can help with sign up, log in, the demo, resumes, interview modes, and reports.</div>
+          </div>
+
+          <div class="chat-suggestions" id="chatSuggestions" aria-label="Suggested questions">
+            <button type="button" data-question="How do I create an account?">Create an account</button>
+            <button type="button" data-question="How does the demo work?">Try the demo</button>
+            <button type="button" data-question="How do I upload my resume?">Upload resume</button>
+          </div>
+
+          <form class="chat-composer" id="chatForm">
+            <label class="sr-only" for="chatInput">Ask a question</label>
+            <input id="chatInput" type="text" maxlength="240" autocomplete="off" placeholder="Ask a question…">
+            <button type="submit" aria-label="Send message">➤</button>
+          </form>
+        </section>
+      </aside>
+    </section>
+
+    <section class="view auth-view" id="login">
+      <div class="auth-shell">
+        <a class="auth-brand" href="#" data-view="landing">
+          <span class="brand-mark">AI</span>
+          <span>AI Interviewer</span>
+        </a>
+        <div class="auth-card">
+          <p class="eyebrow">WELCOME BACK</p>
+          <h1>Log in to continue.</h1>
+          <p class="auth-description">Access your interview workspace and prepare for what comes next.</p>
+          <form id="loginForm">
+            <label for="loginEmail">Email address</label>
+            <input id="loginEmail" type="email" autocomplete="email" maxlength="320" required placeholder="you@example.com">
+            <label for="loginPassword">Password</label>
+            <div class="password-field">
+              <input id="loginPassword" type="password" autocomplete="current-password" maxlength="128" required placeholder="Enter your password">
+              <button type="button" class="password-toggle" data-password-toggle="loginPassword" aria-label="Show password">Show</button>
+            </div>
+            <p class="form-error" id="loginError" role="alert"></p>
+            <button class="button button-primary full-width" type="submit">Log in <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="auth-divider"><span>or</span></div>
+          <button class="button demo-button full-width" type="button" data-demo><span aria-hidden="true">◆</span> Continue with demo</button>
+          <p class="auth-switch">New to AI Interviewer? <button type="button" data-view="signup">Create an account</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view auth-view" id="signup">
+      <div class="auth-shell">
+        <a class="auth-brand" href="#" data-view="landing">
+          <span class="brand-mark">AI</span>
+          <span>AI Interviewer</span>
+        </a>
+        <div class="auth-card">
+          <p class="eyebrow">CREATE YOUR ACCOUNT</p>
+          <h1>Start preparing with purpose.</h1>
+          <p class="auth-description">Create a private account to begin your first resume-based interview.</p>
+          <form id="signupForm">
+            <label for="signupName">Full name</label>
+            <input id="signupName" type="text" autocomplete="name" maxlength="80" required placeholder="Your full name">
+            <label for="signupEmail">Email address</label>
+            <input id="signupEmail" type="email" autocomplete="email" maxlength="320" required placeholder="you@example.com">
+            <label for="signupPassword">Password</label>
+            <div class="password-field">
+              <input id="signupPassword" type="password" autocomplete="new-password" minlength="8" maxlength="128" required placeholder="At least 8 characters">
+              <button type="button" class="password-toggle" data-password-toggle="signupPassword" aria-label="Show password">Show</button>
+            </div>
+            <p class="form-error" id="signupError" role="alert"></p>
+            <button class="button button-primary full-width" type="submit">Create account <span aria-hidden="true">→</span></button>
+          </form>
+          <div class="auth-divider"><span>or</span></div>
+          <button class="button demo-button full-width" type="button" data-demo><span aria-hidden="true">◆</span> Continue with demo</button>
+          <p class="auth-switch">Already have an account? <button type="button" data-view="login">Log in</button></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="view onboarding-view" id="candidate">
+      <div class="onboarding-shell">
+        <div class="onboarding-brand">
+          <span class="brand-mark">AI</span>
+          <span>AI Interviewer</span>
+        </div>
+        <div class="progress-steps" aria-label="Setup progress">
+          <span class="active"></span><span></span><span></span><span></span>
+        </div>
+        <form class="onboarding-card" id="candidateForm">
+          <p class="eyebrow">YOUR PROFILE</p>
+          <h1>Let's get to know you.</h1>
+          <p class="form-description">First, what should your interviewer call you?</p>
+          <label for="name">Full name</label>
+          <input id="name" name="name" maxlength="80" required autocomplete="name" placeholder="Enter your full name">
+          <label for="role">Target role</label>
+          <input id="role" name="role" maxlength="200" required placeholder="Enter a role">
+          <div class="role-suggestions" aria-label="Role suggestions">
+            <button type="button" data-role="Python Developer">Python Developer</button>
+            <button type="button" data-role="Frontend Developer">Frontend Developer</button>
+            <button type="button" data-role="Data Analyst">Data Analyst</button>
+            <button type="button" data-role="Software Engineer">Software Engineer</button>
+          </div>
+          <p class="privacy-note">Your resume and answers are processed to prepare and evaluate this interview. No API keys are shared with the browser.</p>
+          <button class="button button-primary full-width" type="submit">Continue <span aria-hidden="true">→</span></button>
+          <p class="form-error" id="candidateError" role="alert"></p>
+        </form>
+      </div>
+    </section>
+
+    <section class="view onboarding-view" id="resume">
+      <div class="onboarding-shell resume-shell">
+        <div class="onboarding-brand">
+          <span class="brand-mark">AI</span>
+          <span>AI Interviewer</span>
+        </div>
+        <div class="progress-steps" aria-label="Setup progress">
+          <span class="complete"></span><span class="active"></span><span></span><span></span>
+        </div>
+        <div class="resume-layout">
+          <form class="onboarding-card upload-card" id="resumeForm">
+            <p class="eyebrow">YOUR EXPERIENCE</p>
+            <h1>Let's understand your experience.</h1>
+            <p class="form-description">Upload a PDF resume so the interview reflects your skills and work.</p>
+            <label class="dropzone" id="dropzone" for="resumeFile">
+              <input id="resumeFile" type="file" accept=".pdf,application/pdf" required>
+              <span class="upload-icon" aria-hidden="true">PDF</span>
+              <strong id="fileName">Choose a PDF or drop it here</strong>
+              <small>PDF only · Maximum 5 MB · Text-based PDFs work best</small>
+              <span class="button button-secondary" id="browseButton">Browse files</span>
+            </label>
+            <div class="upload-progress" id="uploadProgress" hidden>
+              <span id="uploadProgressLabel">Preparing upload…</span>
+              <div><i></i></div>
+            </div>
+            <button class="button button-primary full-width" type="submit">Process resume <span aria-hidden="true">→</span></button>
+            <p class="form-error" id="resumeError" role="alert"></p>
+          </form>
+          <aside class="profile-panel" id="profilePreview" hidden>
+            <p class="eyebrow">EXTRACTED PROFILE</p>
+            <h2>Your experience, understood.</h2>
+            <p id="profileSummary"></p>
+            <div class="profile-section"><strong>Skills</strong><div id="profileSkills"></div></div>
+            <button class="button button-primary full-width" id="confirmProfile" type="button">Confirm and continue <span aria-hidden="true">→</span></button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="view onboarding-view" id="mode">
+      <div class="onboarding-shell mode-shell">
+        <div class="onboarding-brand">
+          <span class="brand-mark">AI</span>
+          <span>AI Interviewer</span>
+        </div>
+        <div class="progress-steps" aria-label="Setup progress">
+          <span class="complete"></span><span class="complete"></span><span class="active"></span><span></span>
+        </div>
+        <div class="mode-heading">
+          <p class="eyebrow">INTERVIEW EXPERIENCE</p>
+          <h1>Choose how you want to practise.</h1>
+          <p>How would you like to meet your interviewer today?</p>
+        </div>
+        <div class="mode-grid">
+          <button class="mode-card selected" type="button" data-mode="text" aria-pressed="true">
+            <span class="mode-icon">Aa</span>
+            <span class="mode-selected">Selected</span>
+            <h2>Text interview</h2>
+            <p>Take your time, think through your answers, and practise at your own pace.</p>
+            <ul><li>Flexible pace</li><li>Focused written answers</li><li>Resume-specific questions</li></ul>
+          </button>
+          <button class="mode-card" type="button" data-mode="video" aria-pressed="false">
+            <span class="mode-icon">●</span>
+            <span class="mode-selected">Selected</span>
+            <h2>Video interview</h2>
+            <p>Use camera and microphone capture with a realistic speaking practice environment.</p>
+            <ul><li>Browser camera capture</li><li>Microphone speech input</li><li>Text fallback always available</li></ul>
+          </button>
+        </div>
+        <div class="mode-footer">
+          <label for="questionCount">Interview length</label>
+          <select id="questionCount">
+            <option value="5">5 questions</option>
+            <option value="8" selected>8 questions</option>
+            <option value="10">10 questions</option>
+            <option value="12">12 questions</option>
+          </select>
+          <button class="button button-primary" id="beginInterview" type="button">Continue to interview <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="view interview-view" id="interview">
+      <header class="interview-header">
+        <button class="brand" type="button" data-view="landing" aria-label="Leave interview room">
+          <span class="brand-mark">AI</span><span>AI Interviewer</span>
+        </button>
+        <div class="interview-context">
+          <strong id="interviewRole">Mock interview</strong>
+          <span id="interviewMode">Text interview</span>
+        </div>
+        <div class="interview-actions">
+          <span class="timer" id="elapsedTime">00:00</span>
+          <button class="button button-danger-subtle" id="endInterview" type="button">End interview</button>
+        </div>
+      </header>
+      <div class="interview-room" id="textRoom">
+        <aside class="progress-panel">
+          <p class="eyebrow">INTERVIEW</p>
+          <div class="progress-ring"><strong id="progressText">1 / 8</strong></div>
+          <p id="answerCount">0 answers submitted</p>
+          <div class="progress-list" id="progressList"></div>
+        </aside>
+        <section class="chat-panel">
+          <div class="chat-status" id="chatStatus">
+            <span class="status-dot"></span><span>AI interviewer is ready</span>
+          </div>
+          <div class="video-stage" id="videoStage" hidden>
+            <video id="cameraPreview" autoplay muted playsinline></video>
+            <div class="avatar-panel"><span>AI</span><small id="avatarStatus">Ready</small></div>
+            <div class="media-status" id="mediaStatus"><span></span> Preparing your camera and microphone…</div>
+            <div class="video-controls">
+              <button id="toggleCamera" class="icon-control" type="button" aria-label="Toggle camera">Camera</button>
+              <button id="toggleMicrophone" class="icon-control" type="button" aria-label="Toggle microphone">Microphone</button>
+              <button id="videoFallback" class="icon-control" type="button">Text mode</button>
+            </div>
+          </div>
+          <div class="chat-history" id="chatHistory" aria-live="polite"></div>
+          <form class="answer-form" id="answerForm">
+            <textarea id="answerInput" required rows="3" placeholder="Type your answer…" aria-label="Your answer"></textarea>
+            <button class="send-button" type="submit" aria-label="Send answer">→</button>
+          </form>
+          <p class="form-error" id="answerError" role="alert"></p>
+        </section>
+      </div>
+    </section>
+
+    <section class="view report-view" id="results">
+      <div class="report-shell">
+        <div class="report-heading">
+          <div>
+            <p class="eyebrow">INTERVIEW REPORT</p>
+            <h1>Your interview, evaluated.</h1>
+            <p id="reportMeta"></p>
+          </div>
+          <div class="score-panel"><strong id="overallScore">0</strong><span>/100</span><small id="scoreLabel">Practice performance</small></div>
+        </div>
+        <div class="report-grid">
+          <section class="report-card">
+            <h2>Performance breakdown</h2>
+            <div id="categoryScores"></div>
+          </section>
+          <section class="report-card report-summary">
+            <h2>AI summary</h2>
+            <div id="feedbackSummary"></div>
+          </section>
+        </div>
+        <div class="report-actions">
+          <button class="button button-secondary" id="copyReport" type="button">Copy report</button>
+          <button class="button button-secondary" id="downloadReport" type="button">Download report</button>
+          <button class="button button-primary" type="button" data-next="candidate">Practise again <span aria-hidden="true">→</span></button>
+        </div>
+        <p class="report-disclaimer">LLM feedback can be imperfect. This score is practice feedback, not an objective hiring decision or assessment of employability.</p>
+      </div>
+    </section>
+
+    <section class="view history-view" id="history">
+      <div class="history-shell">
+        <p class="eyebrow">INTERVIEW HISTORY</p>
+        <h1>Your practice sessions.</h1>
+        <div class="empty-state">
+          <span class="empty-icon" aria-hidden="true">↗</span>
+          <h2>No saved history yet</h2>
+          <p>Interview history will appear here when persistent account and session history support is available.</p>
+          <button class="button button-primary" type="button" data-next="candidate">Start an interview <span aria-hidden="true">→</span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="footer">
+    <div><strong>AI Interviewer</strong><p>Practice with purpose. Interview with confidence.</p></div>
+    <nav aria-label="Footer navigation"><button type="button">Privacy</button><button type="button">Terms</button></nav>
+  </footer>
+
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="endTitle">
+      <p class="eyebrow">CONFIRM ACTION</p>
+      <h2 id="endTitle">End this interview?</h2>
+      <p>Your submitted answers will be evaluated. This cannot be undone.</p>
+      <div class="modal-actions">
+        <button class="button button-secondary" id="cancelEnd" type="button">Keep practising</button>
+        <button class="button button-danger" id="confirmEnd" type="button">End and evaluate</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/scripts/app.js?v=luffy-name-1"></script>
+</body>
+</html>

@@ -1,0 +1,1 @@
+Create a balanced mock interview plan. Questions must fit the target role and resume profile. Return JSON with a questions array. Each item must contain question and category. Cover introduction, resume experience, projects, role knowledge, problem-solving, and behavioural topics as appropriate. Avoid invented candidate details.
